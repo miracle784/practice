@@ -2,8 +2,9 @@
 //  ViewController.swift
 //  Counter
 //
-//  Created by Илья Лобастов on 18.09.2025.
+//  Created by Илья Лобастов on 2.09.2025.
 //
+
 
 import UIKit
 
@@ -14,7 +15,7 @@ class ViewController: UIViewController {
     @IBOutlet private weak var buttonCountDown: UIButton!
     @IBOutlet private weak var labelCount: UILabel!
     private var count: Int = 0 {
-        
+          
         didSet {
             if count < 0 {
                 count = 0
