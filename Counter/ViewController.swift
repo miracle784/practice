@@ -10,9 +10,9 @@ import UIKit
 class ViewController: UIViewController {
     
    @IBOutlet private weak var textViewHistory: UITextView!
-    @IBOutlet weak var buttonRecount: UIButton!
-    @IBOutlet weak var buttonCountDown: UIButton!
-    @IBOutlet weak var labelCount: UILabel!
+    @IBOutlet private weak var buttonRecount: UIButton!
+    @IBOutlet private weak var buttonCountDown: UIButton!
+    @IBOutlet private weak var labelCount: UILabel!
     private var count: Int = 0 {
         
         didSet {
@@ -22,7 +22,7 @@ class ViewController: UIViewController {
             }
         }
     }
-    @IBOutlet weak var buttonCount: UIButton!
+    @IBOutlet private weak var buttonCount: UIButton!
     
     override func viewDidLoad() {
         textViewHistory.text = "История изменений:\n"
@@ -31,12 +31,12 @@ class ViewController: UIViewController {
         
     }
     
-    @IBAction func buttonRestartCount(_ sender: Any) {
+    @IBAction private func buttonRestartCount(_ sender: Any) {
         count = 0
         labelCount.text = "Значение счётчика: \(count)"
         addHistory("значение сброшено")
     }
-    @IBAction func buttonDidTap(_ sender: UIButton) {
+    @IBAction private func buttonDidTap(_ sender: UIButton) {
         
         count += 1
         labelCount.text = "Значение счётчика: \(count)"
@@ -44,7 +44,7 @@ class ViewController: UIViewController {
         
     }
     
-    @IBAction func buttonDidTapMinus(_ sender: UIButton) {
+    @IBAction private func buttonDidTapMinus(_ sender: UIButton) {
         if count == 0 {
             addHistory( "попытка уменьшить значение счётчика ниже 0")
             return
